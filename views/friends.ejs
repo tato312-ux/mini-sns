@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friends - Mini SNS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </head>
+  <body class="app-shell">
+    <%- include("header") %>
+    <div class="container py-5">
+      <%- include("flash") %>
+      <h1 class="text-center text-primary mb-4">
+        <i class="bi bi-people"></i> Friends
+      </h1>
+
+      <!-- Friend Search Section -->
+      <div class="card mx-auto shadow-sm mb-4" style="max-width: 600px">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-3">
+            <i class="bi bi-search"></i> Search for Friends
+          </h2>
+          <form action="/friends/search" method="post" class="d-flex">
+            <input
+              type="text"
+              id="friendUsername"
+              name="friendUsername"
+              class="form-control me-2"
+              maxlength="20"
+              placeholder="Enter a username..."
+              required
+            />
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-search"></i> Search
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Found Friends Section -->
+      <div class="card mx-auto shadow-sm mb-4" style="max-width: 600px">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-3">
+            <i class="bi bi-person-check"></i> Friends You Found
+          </h2>
+          <% if (!findedfriends.length) { %>
+          <p class="text-muted text-center mb-0">
+            Search results will appear here.
+          </p>
+          <% } else { %>
+          <ul class="list-group">
+            <% findedfriends.forEach(function(friend) { %>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span
+                ><i class="bi bi-person-circle"></i> <%= friend.username
+                %></span
+              >
+              <form action="/friends/add" method="post" class="m-0">
+                <input
+                  type="hidden"
+                  name="friendUsername"
+                  value="<%= friend.username %>"
+                />
+                <button type="submit" class="btn btn-success btn-sm">
+                  <i class="bi bi-person-plus"></i> Add
+                </button>
+              </form>
+            </li>
+            <% }); %>
+          </ul>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Friends List Section -->
+      <div class="card mx-auto shadow-sm" style="max-width: 600px">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-3">
+            <i class="bi bi-people-fill"></i> Your Friends
+          </h2>
+          <% if (!friends.length) { %>
+          <p class="text-muted text-center mb-0">
+            You have not added any friends yet.
+          </p>
+          <% } else { %>
+          <ul class="list-group">
+            <% friends.forEach(function(friend) { %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-person-circle"></i> <%= friend %></span>
+              <form action="/friends/remove" method="post" class="m-0">
+                <input type="hidden" name="friendUsername" value="<%= friend %>" />
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                  Remove
+                </button>
+              </form>
+            </li>
+            <% }); %>
+          </ul>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    <%- include("footer") %>
+  </body>
+</html>

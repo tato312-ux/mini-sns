@@ -1,0 +1,8 @@
+<% if (flash && flash.message) { %>
+<div
+  class="alert alert-<%= flash.type || 'info' %> border-0 shadow-sm mb-4"
+  role="alert"
+>
+  <%= flash.message %>
+</div>
+<% } %>

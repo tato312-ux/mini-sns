@@ -1,0 +1,72 @@
+<div class="card shadow-sm border-0 post">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <strong class="text-primary">
+          <i class="bi bi-person-circle"></i> <%= post.author %>
+        </strong>
+        <div>
+          <small class="text-muted">
+            <i class="bi bi-clock"></i> <%= post.createdAt.toLocaleString() %>
+          </small>
+        </div>
+      </div>
+      <% if (post.canDelete) { %>
+      <form method="POST" action="/posts/<%= post.uuid %>/delete" class="m-0">
+        <button type="submit" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-trash"></i> Delete
+        </button>
+      </form>
+      <% } %>
+    </div>
+
+    <p class="card-text fs-5 mb-3"><%= post.content %></p>
+
+    <div class="d-flex align-items-center mb-3">
+      <button
+        class="btn btn-outline-danger btn-sm border-0 like-button"
+        data-id="<%= post.uuid %>"
+        data-liked="<%= post.isLiked %>"
+      >
+        <i class="bi <%= post.isLiked ? 'bi-heart-fill' : 'bi-heart' %>"></i>
+      </button>
+      <span class="text-muted likes-count"><%= post.likes.length %> likes</span>
+    </div>
+
+    <div>
+      <div class="mb-2 comment-count">
+        <i class="bi bi-chat-left-text"></i> Comments (<%= post.commentsCount %>)
+      </div>
+      <div class="input-group mb-3">
+        <input
+          type="text"
+          class="form-control comment-input"
+          maxlength="180"
+          placeholder="Write a comment..."
+        />
+        <button class="btn btn-primary add-comment">
+          <i class="bi bi-send"></i> Add
+        </button>
+      </div>
+      <div class="comments">
+        <% post.comments.forEach(function(comment) { %>
+        <div
+          class="comment-item d-flex justify-content-between align-items-center mb-2 rounded-3 p-2 bg-light-subtle"
+        >
+          <span
+            ><strong><%= comment.username %></strong>: <%= comment.text %></span
+          >
+          <% if (comment.username === username) { %>
+          <button
+            class="btn btn-sm btn-outline-danger delete-comment"
+            data-id="<%= comment._id %>"
+          >
+            <i class="bi bi-trash"></i>
+          </button>
+          <% } %>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</div>

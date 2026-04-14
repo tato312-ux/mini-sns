@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Mini SNS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <%- include("flash") %>
+          <div class="card border-0 shadow-lg">
+            <div class="card-body p-4 p-lg-5">
+              <div class="text-center mb-4">
+                <h1 class="fw-bold text-primary">Create account</h1>
+                <p class="text-muted mb-0">Set up your profile to start posting.</p>
+              </div>
+
+              <form action="/register" method="post">
+                <div class="mb-3">
+                  <label for="name" class="form-label">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="form-control"
+                    minlength="2"
+                    maxlength="40"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="username" class="form-label">Username</label>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    minlength="3"
+                    maxlength="20"
+                    required
+                  />
+                </div>
+
+                <div class="mb-4">
+                  <label for="password" class="form-label">Password</label>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    minlength="6"
+                    maxlength="50"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="bi bi-person-plus"></i> Register
+                </button>
+              </form>
+
+              <div class="text-center mt-4">
+                <a href="/" class="text-decoration-none">Back to login</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%- include("footer") %>
+  </body>
+</html>

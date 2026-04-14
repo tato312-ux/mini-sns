@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Posts - Mini SNS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </head>
+  <body class="app-shell">
+    <%- include("header") %>
+    <div class="container py-5">
+      <%- include("flash") %>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <h1 class="text-primary mb-1">
+            <i class="bi bi-card-list"></i> Recent Posts
+          </h1>
+          <p class="text-muted mb-0">Posts from you and the people you follow.</p>
+        </div>
+        <a href="/write" class="btn btn-primary">
+          <i class="bi bi-plus-circle"></i> New post
+        </a>
+      </div>
+
+      <% if (!posts.length) { %>
+      <div class="empty-state rounded-4 p-5 text-center">
+        <h2 class="h4 mb-3">Your feed is empty</h2>
+        <p class="text-muted mb-4">
+          Create your first post or add friends to start seeing activity here.
+        </p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <a href="/write" class="btn btn-primary">Write a post</a>
+          <a href="/friends/list" class="btn btn-outline-primary">Add friends</a>
+        </div>
+      </div>
+      <% } else { %>
+      <div class="row g-4">
+        <% posts.forEach(function(post) { %>
+        <div class="col-12">
+          <%- include("feed", { post: post, username }) %>
+        </div>
+        <% }); %>
+      </div>
+      <% } %>
+    </div>
+    <%- include("footer") %>
+  </body>
+  <script src="js/posts.js"></script>
+</html>
